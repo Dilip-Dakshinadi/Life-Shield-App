@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Life Shield" />
+  <title>Life Shield — India Emergency Response &amp; Family Safety</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="app-shell" aria-label="Life Shield Web Application">
+    <!-- App Screen Viewport -->
+    <div class="app-viewport">
+          <!-- SCREEN 1: HOME -->
+          <section class="app-screen active" id="screen-home" aria-label="Home Screen">
+            <div class="home-logo-backdrop" aria-hidden="true">
+              <svg viewBox="0 0 80 86" class="home-bg-shield" fill="none">
+                <defs>
+                  <linearGradient id="homeBgShieldStroke" x1="10" y1="6" x2="70" y2="78" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="55%" stop-color="#10d9a0" />
+                    <stop offset="100%" stop-color="#0284c7" />
+                  </linearGradient>
+                  <radialGradient id="homeBgShieldFill" cx="50%" cy="42%" r="60%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+                    <stop offset="65%" stop-color="#0284c7" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.04" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M40 4L72 16V42C72 60.5 58.2 75.5 40 82C21.8 75.5 8 60.5 8 42V16L40 4Z"
+                  fill="url(#homeBgShieldFill)"
+                  stroke="url(#homeBgShieldStroke)"
+                  stroke-width="2.6"
+                />
+                <path
+                  d="M34 24H46V35H57V47H46V58H34V47H23V35H34V24Z"
+                  fill="#0284c7"
+                  fill-opacity="0.3"
+                />
+                <path
+                  d="M47 46H54L57 39L61 52L64 44H75"
+                  stroke="#ef4444"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-opacity="0.7"
+                />
+              </svg>
+            </div>
+            <div class="app-topbar">
+              <button type="button" class="icon-btn" id="btnMenuDrawer" aria-label="Open Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 7h16M4 12h16M4 17h12" stroke-linecap="round" />
+                </svg>
+              </button>
+              <div class="live-status-chip" id="homeTrackingBadge">
+                <span class="dot"></span>
+                <span data-i18n="shieldActive">Shield Active</span>
+              </div>
+              <button type="button" class="icon-btn mobile-lang-btn" id="btnQuickLang" title="Switch Language">
+                <span id="quickLangCode">EN</span>
+              </button>
+            </div>
+
+            <div class="home-hero">
+              <p class="welcome-kicker" data-i18n="welcomeTo">Welcome to</p>
+              <h2 class="app-wordmark">Life <span>Shield</span></h2>
+              <p class="hero-sub" data-i18n="stayAlert">Stay Alert. Stay Safe.</p>
+            </div>
+
+            <!-- Glowing SOS Button -->
+            <div class="sos-stage">
+              <div class="sos-rings" id="sosRings">
+                <span class="ring r1"></span>
+                <span class="ring r2"></span>
+                <span class="ring r3"></span>
+              </div>
+              <button type="button" class="sos-button" id="btnSosTrigger" aria-label="Trigger SOS Emergency Alert">
+                <span class="sos-text" data-i18n="sosLabel">SOS</span>
+              </button>
+            </div>
+
+            <div class="sos-caption">
+              <p data-i18n="tapSosCaption">Tap SOS once in emergency</p>
+              <p class="countdown-line" id="sosCountdownLine">
+                <span data-i18n="autoAlertPrefix">Single tap sends alert &amp; message</span>
+                <strong class="countdown-sec" id="sosCountdownText">1-Tap</strong>
+              </p>
+            </div>
+
+            <!-- 2x2 Action Grid -->
+            <div class="action-grid">
+              <button type="button" class="action-card" id="cardMyLocation">
+                <span class="card-icon teal">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                  </svg>
+                </span>
+                <span class="card-title" data-i18n="myLocation">My Location</span>
+                <span class="card-meta" id="homeCoordsText">16.5062° N, 80.6480° E</span>
+              </button>
+
+              <button type="button" class="action-card" id="cardContacts">
+                <span class="card-icon teal">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z" />
+                  </svg>
+                </span>
+                <span class="card-title" data-i18n="contactsTitle">Contacts</span>
+                <span class="card-meta" id="homeContactsCount">5 Contacts</span>
+              </button>
+
+              <button type="button" class="action-card" id="cardVoiceActivate">
+                <span class="card-icon teal" id="voiceMicIcon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z" />
+                  </svg>
+                </span>
+                <span class="card-title" data-i18n="voiceActivate">Voice Activate</span>
+                <span class="card-meta" id="voiceStatusMeta" data-i18n="sayHelpMe">Say "Help me"</span>
+              </button>
+
+              <button type="button" class="action-card" id="cardImSafe">
+                <span class="card-icon emerald">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3Zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66Z" />
+                  </svg>
+                </span>
+                <span class="card-title" data-i18n="imSafe">I'm Safe</span>
+                <span class="card-meta" data-i18n="stopLiveTracking">Stop Live Tracking</span>
+              </button>
+            </div>
+
+            <!-- Mobile-only quick India 112 & Accident Test strip -->
+            <div class="mobile-quick-strip">
+              <button type="button" class="strip-btn danger" id="btnMobileTestAccident"
+                data-i18n="simulateAccidentShort">
+                Simulate Accident
+              </button>
+              <a href="tel:112" class="strip-btn call112" data-i18n="call112Short">
+                Call 112
+              </a>
+            </div>
+          </section>
+
+          <!-- SCREEN 2: LIVE TRACKING -->
+          <section class="app-screen" id="screen-tracking" aria-label="Live Tracking Screen">
+            <div class="subscreen-header">
+              <button type="button" class="icon-btn" id="btnBackFromTracking" aria-label="Back to Home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <h3 data-i18n="liveTrackingTitle">Live Tracking</h3>
+              <button type="button" class="icon-btn" id="btnRefreshTracking" aria-label="Refresh Location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round" />
+                  <path d="M21 3v6h-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="map-container">
+              <canvas id="indiaMapCanvas" width="360" height="420" aria-label="Interactive Live Location Map"></canvas>
+              <div class="map-overlay-badges">
+                <span class="map-badge" id="mapCityBadge">Vijayawada, IN</span>
+                <span class="map-badge live" id="mapLivePill">LIVE · 112 LINKED</span>
+              </div>
+              <div class="map-zoom-controls">
+                <button type="button" id="btnZoomIn" aria-label="Zoom In">+</button>
+                <button type="button" id="btnZoomOut" aria-label="Zoom Out">−</button>
+              </div>
+            </div>
+
+            <div class="tracking-bottom-sheet">
+              <div class="tracking-meta-top">
+                <span class="tracking-label" data-i18n="liveLocationLabel">Live Location</span>
+                <span class="tracking-status-tag" id="trackingActiveState">Active</span>
+              </div>
+              <p class="tracking-coords" id="trackingCoordsText">16.5062° N, 80.6480° E</p>
+              <p class="tracking-accuracy" id="trackingAccuracyText">India Region Preset · High Precision</p>
+              <p class="tracking-timestamp" id="trackingTimestampText">14 Dec 2026, 02:39 PM IST</p>
+              <div class="tracking-btn-row">
+                <button type="button" class="share-location-btn" id="btnShareLocation">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+                  </svg>
+                  <span data-i18n="shareLocation">Share Location</span>
+                </button>
+                <button type="button" class="gps-sync-pill" id="btnTrackingUseGps" title="Sync Live GPS">
+                  🛰 GPS
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 3: EMERGENCY ALERT (AI ACCIDENT / ACTIVE SOS) -->
+          <section class="app-screen" id="screen-emergency" aria-label="Emergency Alert Screen">
+            <div class="emergency-header">
+              <span class="emergency-title" id="emergencyScreenTitle" data-i18n="emergencyAlertTitle">Emergency
+                Alert</span>
+              <button type="button" class="siren-mute-btn" id="btnToggleMuteSiren" title="Toggle Siren Sound">
+                🔊 Siren On
+              </button>
+            </div>
+
+            <div class="emergency-body">
+              <div class="warning-pulse-wrap">
+                <span class="warn-ring r1"></span>
+                <span class="warn-ring r2"></span>
+                <div class="warning-circle">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="warning-triangle">
+                    <path d="M12 3 2 20h20L12 3Zm1 14h-2v-2h2v2Zm0-4h-2V9h2v4Z" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="accident-headline" id="accidentHeadline" data-i18n="possibleAccident">
+                Possible Accident Detected
+              </h3>
+              <p class="accident-sub" id="accidentSubtext" data-i18n="alertSentContacts">
+                Alert sent to your emergency contacts.
+              </p>
+
+              <div class="sharing-box">
+                <p class="sharing-title" data-i18n="sharingLocation">Sharing Location...</p>
+                <p class="sharing-coords" id="emergencyCoordsText">16.5062° N, 80.6480° E</p>
+                <div class="live-dot-row">
+                  <span class="green-dot"></span>
+                  <span data-i18n="liveTrackingActive">Live tracking active</span>
+                </div>
+              </div>
+
+              <div class="dispatch-progress" id="dispatchProgressBox">
+                <div class="dispatch-row">
+                  <span>ERSS 112 / Ambulance 108</span>
+                  <span class="dispatch-status" id="erssDispatchStatus">Standby (10s)</span>
+                </div>
+                <div class="dispatch-row">
+                  <span id="emergencyContactsLabel">+91 Emergency Contacts (5)</span>
+                  <span class="dispatch-status sent" id="contactsDispatchStatus">Queued</span>
+                </div>
+                <div class="dispatch-row">
+                  <span>Dispatch Channel</span>
+                  <span class="dispatch-status sent" id="networkChannelPill">🌐 Online · WhatsApp + SMS</span>
+                </div>
+              </div>
+
+              <div class="dispatch-msg-card" id="dispatchedMessageBox">
+                <div class="dispatch-msg-head">
+                  <span id="dispatchMsgTitle">Alert Text (WhatsApp + SMS)</span>
+                  <div class="dispatch-msg-actions">
+                    <button type="button" class="mini-btn" id="btnCopyAlertMsg">Copy</button>
+                    <a href="#" class="mini-btn" id="btnSmsAllContacts">SMS All</a>
+                    <a href="#" class="mini-btn" id="btnSmsPrimaryContact">SMS</a>
+                    <a href="#" target="_blank" rel="noopener" class="mini-btn" id="btnWaPrimaryContact">WhatsApp</a>
+                  </div>
+                </div>
+                <div class="msg-access-bar" id="msgAccessPromptRow">
+                  <span class="msg-access-label" id="msgAccessStatusLabel">💬 Message Access Needed</span>
+                  <button type="button" class="mini-btn primary-channel" id="btnAllowAndSendMessage">
+                    Allow &amp; Send Message
+                  </button>
+                </div>
+                <p class="dispatch-msg-body" id="dispatchedMessageText">
+                  Preparing emergency text with danger alerts, registered name, phone number &amp; live GPS...
+                </p>
+                <div class="emergency-contact-send-list" id="emergencyContactSendList"></div>
+              </div>
+            </div>
+
+            <div class="emergency-footer">
+              <button type="button" class="cancel-alert-btn" id="btnCancelEmergencyAlert">
+                <span id="cancelAlertLabel">Cancel Alert (10s)</span>
+              </button>
+              <a href="tel:112" class="dial-112-inline" data-i18n="dial112Now">Dial 112 Immediately</a>
+            </div>
+          </section>
+
+          <!-- SCREEN 4: ALERTS & CONTACTS -->
+          <section class="app-screen" id="screen-alerts" aria-label="Alerts and Emergency Contacts">
+            <div class="subscreen-header">
+              <button type="button" class="icon-btn" data-nav="home" aria-label="Back to Home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <h3 data-i18n="alertsNav">Alerts &amp; Contacts</h3>
+              <button type="button" class="add-contacts-btn" id="btnToggleAddContact">Add Contacts</button>
+            </div>
+
+            <div class="scroll-content">
+              <!-- Add Contact Form (hidden by default) -->
+              <form id="addContactForm" class="add-contact-form hidden">
+                <div class="input-with-hint">
+                  <label for="contactNameInput">Contact Name (Format: First Last)</label>
+                  <input type="text" id="contactNameInput" placeholder="e.g. Priya Sharma" required />
+                </div>
+                <div class="input-with-hint">
+                  <div class="phone-label-row">
+                    <label for="contactPhoneInput">Phone Number (+91 · 10 Digits Only)</label>
+                    <span class="digit-counter" id="contactDigitCounter">0 / 10</span>
+                  </div>
+                  <div class="phone-prefix-wrap">
+                    <span class="country-prefix" aria-label="India country code">+91</span>
+                    <input type="tel" id="contactPhoneInput" inputmode="numeric" placeholder="98765 43210" required />
+                  </div>
+                  <p class="phone-warning-msg hidden" id="contactPhoneWarning" role="alert"></p>
+                </div>
+                <div class="form-row-2">
+                  <div class="input-with-hint">
+                    <label for="contactRelationInput">Relation</label>
+                    <select id="contactRelationInput">
+                      <option value="Family">Family</option>
+                      <option value="Friend">Friend</option>
+                      <option value="Doctor">Doctor</option>
+                      <option value="Neighbour">Neighbour</option>
+                    </select>
+                  </div>
+                  <div class="input-with-hint">
+                    <label for="contactLevelInput">Alert Level</label>
+                    <select id="contactLevelInput">
+                      <option value="Level 1">Level 1 (Instant)</option>
+                      <option value="Level 2">Level 2 (+15s)</option>
+                      <option value="Level 3">Level 3 (Emergency)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary-sm">Save Contact</button>
+                  <button type="button" id="btnCancelAddContact" class="btn-ghost-sm">Cancel</button>
+                </div>
+              </form>
+
+              <div class="section-label-row">
+                <span data-i18n="multiLevelContacts">Multi-level Emergency Contacts (+91)</span>
+                <span class="count-pill" id="contactsTabCount">5</span>
+              </div>
+              <ul class="contacts-list" id="contactsList"></ul>
+
+              <div class="section-label-row">
+                <span data-i18n="indiaHelplines">India National Helplines</span>
+                <span class="helpline-hint-pill">Tap to Dialpad</span>
+              </div>
+              <div class="helplines-grid">
+                <button type="button" class="helpline-chip" data-helpline="112"
+                  data-helpline-label="ERSS All-in-One"><strong>112</strong><span>ERSS All-in-One</span></button>
+                <button type="button" class="helpline-chip" data-helpline="108"
+                  data-helpline-label="Ambulance"><strong>108</strong><span>Ambulance</span></button>
+                <button type="button" class="helpline-chip" data-helpline="100"
+                  data-helpline-label="Police"><strong>100</strong><span>Police</span></button>
+                <button type="button" class="helpline-chip" data-helpline="1091"
+                  data-helpline-label="Women Helpline"><strong>1091</strong><span>Women Helpline</span></button>
+                <button type="button" class="helpline-chip" data-helpline="101"
+                  data-helpline-label="Fire Service"><strong>101</strong><span>Fire Service</span></button>
+                <button type="button" class="helpline-chip" data-helpline="1033"
+                  data-helpline-label="NHAI Highway"><strong>1033</strong><span>NHAI Highway</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 5: ACTIVITY LOG -->
+          <section class="app-screen" id="screen-activity" aria-label="Activity Log">
+            <div class="subscreen-header">
+              <button type="button" class="icon-btn" data-nav="home" aria-label="Back to Home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <h3 data-i18n="activityNav">Activity</h3>
+              <button type="button" class="icon-btn" id="btnClearActivity" title="Clear Log">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="scroll-content">
+              <div class="activity-summary-card">
+                <div>
+                  <span class="summary-kicker">AI Guardian Status</span>
+                  <strong id="activityStatusText">Monitoring Sensors (India IST)</strong>
+                </div>
+                <span class="status-badge-green" id="backendStatusBadge">ONLINE</span>
+              </div>
+              <ul class="activity-timeline" id="activityList"></ul>
+            </div>
+          </section>
+
+          <!-- SCREEN 6: PROFILE & INDIA SETTINGS -->
+          <section class="app-screen" id="screen-profile" aria-label="User Profile and Medical ID">
+            <div class="subscreen-header">
+              <button type="button" class="icon-btn" data-nav="home" aria-label="Back to Home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <h3 data-i18n="profileNav">Profile</h3>
+              <span class="region-mini">
+                <svg width="14" height="10" viewBox="0 0 18 12" aria-hidden="true"
+                  style="border-radius:2px;vertical-align:-1px;margin-right:4px">
+                  <rect width="18" height="4" y="0" fill="#FF9933" />
+                  <rect width="18" height="4" y="4" fill="#FFFFFF" />
+                  <rect width="18" height="4" y="8" fill="#138808" />
+                  <circle cx="9" cy="6" r="1.4" fill="#000080" />
+                </svg>IST
+              </span>
+            </div>
+
+            <div class="scroll-content">
+              <div class="profile-card">
+                <div class="avatar-circle" id="profileAvatarCircle">AK</div>
+                <div class="profile-card-meta">
+                  <h4 id="profileNameDisplay">Arjun Kumar</h4>
+                  <p id="profilePhoneCityDisplay">+91 98480 12345 · Vijayawada, AP</p>
+                  <p id="profileGmailDisplay" style="color:#38bdf8;font-size:0.71rem;margin-top:2px">
+                    arjun.kumar@gmail.com</p>
+                </div>
+                <button type="button" class="mini-btn" id="btnEditProfile">Edit</button>
+              </div>
+
+              <form id="editProfileForm" class="add-contact-form hidden">
+                <div class="input-with-hint">
+                  <label for="profFullNameInput">Full Name (e.g. Arjun Kumar)</label>
+                  <input type="text" id="profFullNameInput" placeholder="e.g. Arjun Kumar" required />
+                </div>
+                <div class="input-with-hint">
+                  <label for="profPhoneInput">Phone Number (e.g. +91 98480 12345)</label>
+                  <input type="tel" id="profPhoneInput" placeholder="e.g. +91 98480 12345" required />
+                </div>
+                <div class="input-with-hint">
+                  <label for="profBloodInput">Blood Group (Tap a suggestion or type)</label>
+                  <input type="text" id="profBloodInput" list="bloodGroupOptions" placeholder="e.g. O+ Positive"
+                    required />
+                  <datalist id="bloodGroupOptions">
+                    <option value="O+ Positive"></option>
+                    <option value="O- Negative"></option>
+                    <option value="A+ Positive"></option>
+                    <option value="A- Negative"></option>
+                    <option value="B+ Positive"></option>
+                    <option value="B- Negative"></option>
+                    <option value="AB+ Positive"></option>
+                    <option value="AB- Negative"></option>
+                    <option value="Bombay (hh)"></option>
+                  </datalist>
+                  <div class="blood-chips" id="bloodGroupChips" aria-label="Blood group suggestions">
+                    <button type="button" class="blood-chip" data-blood="O+ Positive">O+</button>
+                    <button type="button" class="blood-chip" data-blood="O- Negative">O-</button>
+                    <button type="button" class="blood-chip" data-blood="A+ Positive">A+</button>
+                    <button type="button" class="blood-chip" data-blood="A- Negative">A-</button>
+                    <button type="button" class="blood-chip" data-blood="B+ Positive">B+</button>
+                    <button type="button" class="blood-chip" data-blood="B- Negative">B-</button>
+                    <button type="button" class="blood-chip" data-blood="AB+ Positive">AB+</button>
+                    <button type="button" class="blood-chip" data-blood="AB- Negative">AB-</button>
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="input-with-hint">
+                    <label for="profVehicleInput">Vehicle Reg. (e.g. AP 16 EV 4421)</label>
+                    <input type="text" id="profVehicleInput" placeholder="e.g. AP 16 EV 4421" required />
+                  </div>
+                  <div class="input-with-hint">
+                    <label for="profAbhaInput">ABHA ID (e.g. 91-4820-XXXX-71)</label>
+                    <input type="text" id="profAbhaInput" placeholder="e.g. 91-4820-XXXX-71" required />
+                  </div>
+                </div>
+                <div class="input-with-hint">
+                  <label for="profAllergiesInput">Allergies (e.g. None Reported / Penicillin)</label>
+                  <input type="text" id="profAllergiesInput" placeholder="e.g. None Reported / Penicillin" required />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary-sm">Save Details</button>
+                  <button type="button" id="btnCancelEditProfile" class="btn-ghost-sm">Cancel</button>
+                </div>
+              </form>
+
+              <div class="medical-card">
+                <h5>Emergency Medical ID</h5>
+                <div class="medical-grid">
+                  <div><span>Blood Group</span><strong id="medBloodGroup">O+ Positive</strong></div>
+                  <div><span>Vehicle Reg.</span><strong id="medVehicleReg">AP 16 EV 4421</strong></div>
+                  <div><span>ABHA Health ID</span><strong id="medAbhaId">91-4820-XXXX-71</strong></div>
+                  <div><span>Allergies</span><strong id="medAllergies">None Reported</strong></div>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <h5>AI &amp; Safety Preferences</h5>
+                <label class="toggle-row">
+                  <span>AI Accident Detection (G-Force)</span>
+                  <input type="checkbox" id="toggleAiDetection" checked />
+                </label>
+                <div class="toggle-row">
+                  <label for="toggleAudioAlert" class="toggle-inline-label">Siren &amp; Beep Audio Alert</label>
+                  <div class="audio-pref-controls">
+                    <button type="button" class="mini-btn" id="btnTestSound">Test Beep</button>
+                    <input type="checkbox" id="toggleAudioAlert" checked />
+                  </div>
+                </div>
+                <label class="toggle-row">
+                  <span>Auto-Share to ERSS 112</span>
+                  <input type="checkbox" id="toggleErssAuto" checked />
+                </label>
+                <label class="toggle-row">
+                  <span>Simulate No Internet (SMS Only)</span>
+                  <input type="checkbox" id="toggleOfflineFallback" />
+                </label>
+                <div class="profile-lang-row">
+                  <label for="indiaCitySelect" data-i18n="indiaRegionLabel">India GPS Region</label>
+                  <div class="city-select-group">
+                    <select id="indiaCitySelect" class="lang-select">
+                      <option value="vijayawada">Vijayawada, AP (16.5062° N, 80.6480° E)</option>
+                      <option value="bengaluru">Bengaluru, KA (12.9716° N, 77.5946° E)</option>
+                      <option value="hyderabad">Hyderabad, TS (17.3850° N, 78.4867° E)</option>
+                      <option value="chennai">Chennai, TN (13.0827° N, 80.2707° E)</option>
+                      <option value="mumbai">Mumbai, MH (19.0760° N, 72.8777° E)</option>
+                      <option value="delhi">New Delhi, DL (28.6139° N, 77.2090° E)</option>
+                    </select>
+                    <button type="button" id="btnUseRealGps" class="gps-sync-pill" title="Use browser GPS">GPS</button>
+                  </div>
+                </div>
+                <div class="profile-lang-row">
+                  <label for="profileLangSelect" data-i18n="languageLabel">App Language</label>
+                  <select id="profileLangSelect" class="lang-select">
+                    <option value="en">English (India)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  </select>
+                </div>
+                <div class="form-actions" style="margin-top:4px">
+                  <a href="login.html" class="btn-primary-sm"
+                    style="text-align:center;text-decoration:none;font-size:0.78rem">
+                    Switch / Register
+                  </a>
+                  <button type="button" id="btnLogoutAccount" class="btn-ghost-sm" style="font-size:0.78rem">
+                    Sign Out
+                  </button>
+                </div>
+              </div>
+
+              <div class="settings-card" id="mobilePwaCard">
+                <div class="perm-card-head">
+                  <h5>Mobile App v2.0</h5>
+                  <span class="perm-badge prompt" id="pwaInstallBadge">Web Mode</span>
+                </div>
+                <div class="perm-row">
+                  <span>📦 Version Type</span>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge granted" id="appVersionTypeBadge">Mobile v2.0.0 · APK/PWA</span>
+                  </div>
+                </div>
+                <div class="perm-row">
+                  <span>📲 Install on Home Screen</span>
+                  <div class="perm-row-actions">
+                    <button type="button" class="mini-btn primary-channel" id="btnInstallAppProfile">Install App</button>
+                  </div>
+                </div>
+                <div class="perm-row">
+                  <span>📳 Phone Impact Sensor (Crash)</span>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" id="motionSensorBadge">Standby</span>
+                    <button type="button" class="mini-btn" id="btnEnableMotionSensor">Enable</button>
+                  </div>
+                </div>
+                <p class="perm-helper-note" id="pwaInstallNote">
+                  Works offline for SMS SOS once installed on Android Chrome or iPhone Safari.
+                </p>
+              </div>
+
+              <div class="settings-card" id="profilePermissionsCard">
+                <div class="perm-card-head">
+                  <h5>Phone Permissions (Required)</h5>
+                  <button type="button" class="mini-btn" id="btnProfileOpenPermModal">Manage</button>
+                </div>
+                <div class="perm-row">
+                  <span>📍 Location (Live GPS)</span>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="location">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="location">Allow</button>
+                  </div>
+                </div>
+                <div class="perm-row">
+                  <span>🎙 Microphone (Voice SOS)</span>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="microphone">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="microphone">Allow</button>
+                  </div>
+                </div>
+                <div class="perm-row">
+                  <span>📷 Camera (Emergency Photo)</span>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="camera">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="camera">Allow</button>
+                  </div>
+                </div>
+                <div class="perm-row">
+                  <span>💬 Messages (Send SMS / Share)</span>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="messages">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="messages">Allow</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary-sm" id="btnAllowAllPermsProfile">
+                  Allow All Permissions
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Slide-out Drawer Menu -->
+          <div class="app-drawer hidden" id="appDrawer">
+            <div class="drawer-backdrop" id="drawerBackdrop"></div>
+            <nav class="drawer-panel" aria-label="Quick Menu">
+              <div class="drawer-head">
+                <div class="drawer-brand-row">
+                  <strong>Life Shield</strong>
+                  <span class="version-pill">Mobile v2.0</span>
+                </div>
+                <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Close Menu">✕</button>
+              </div>
+              <button type="button" class="drawer-link" id="drawerSimAccident">⚠ Simulate AI Accident Alert</button>
+              <button type="button" class="drawer-link" id="drawerLiveTracking">📍 Open Live Tracking Map</button>
+              <button type="button" class="drawer-link" id="drawerVoiceTest">🎙 Test Voice "Help me"</button>
+              <button type="button" class="drawer-link" id="drawerGpsSync">🛰 Sync GPS Location</button>
+              <button type="button" class="drawer-link" id="drawerInstallApp">📲 Install Mobile App (PWA)</button>
+              <button type="button" class="drawer-link" id="drawerOpenPermissions">🛡 Phone Permissions (GPS, Mic, Cam, Msg)</button>
+              <button type="button" class="drawer-link" id="drawerStartGuide">🐼 Start Setup Guide</button>
+              <a href="login.html" class="drawer-link">🔐 Login / Create Account</a>
+              <a href="tel:112" class="drawer-link danger">📞 Call 112 (India ERSS)</a>
+            </nav>
+          </div>
+
+          <!-- In-App Emergency Dialpad Sheet -->
+          <div class="dialpad-modal hidden" id="dialpadModal" role="dialog" aria-label="Emergency Dialpad">
+            <div class="drawer-backdrop" id="dialpadBackdrop"></div>
+            <div class="dialpad-sheet">
+              <div class="dialpad-head">
+                <div>
+                  <strong>Emergency Dialpad</strong>
+                  <small id="dialpadServiceLabel">Number pasted &amp; ready to call</small>
+                </div>
+                <button type="button" class="icon-btn" id="btnCloseDialpad" aria-label="Close Dialpad">✕</button>
+              </div>
+
+              <div class="dialpad-screen">
+                <input type="tel" id="dialpadDisplay" class="dialpad-input" aria-label="Dialpad number"
+                  placeholder="Enter number" />
+                <button type="button" class="mini-btn" id="btnDialpadCopy">Copy</button>
+                <button type="button" class="mini-btn del" id="btnDialpadBackspace" aria-label="Backspace">⌫</button>
+              </div>
+
+              <div class="dialpad-keys" id="dialpadKeys">
+                <button type="button" class="dial-key" data-digit="1">1</button>
+                <button type="button" class="dial-key" data-digit="2">2</button>
+                <button type="button" class="dial-key" data-digit="3">3</button>
+                <button type="button" class="dial-key" data-digit="4">4</button>
+                <button type="button" class="dial-key" data-digit="5">5</button>
+                <button type="button" class="dial-key" data-digit="6">6</button>
+                <button type="button" class="dial-key" data-digit="7">7</button>
+                <button type="button" class="dial-key" data-digit="8">8</button>
+                <button type="button" class="dial-key" data-digit="9">9</button>
+                <button type="button" class="dial-key" data-digit="*">*</button>
+                <button type="button" class="dial-key" data-digit="0">0</button>
+                <button type="button" class="dial-key" data-digit="#">#</button>
+              </div>
+
+              <div class="dialpad-footer">
+                <button type="button" class="btn-ghost-sm" id="btnDialpadClear">Clear</button>
+                <a href="tel:112" class="dialpad-call-btn" id="dialpadCallBtn">📞 Call 112</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Permissions Modal (Location, Microphone, Camera) -->
+          <div class="dialpad-modal hidden" id="permissionsModal" role="dialog" aria-label="Phone Permissions">
+            <div class="drawer-backdrop" id="permissionsBackdrop"></div>
+            <div class="dialpad-sheet">
+              <div class="dialpad-head">
+                <div>
+                  <strong>Phone Permissions Required</strong>
+                  <small>Enable Location, Microphone &amp; Camera for full SOS safety</small>
+                </div>
+                <button type="button" class="icon-btn" id="btnClosePermissions" aria-label="Close Permissions">✕</button>
+              </div>
+
+              <div class="perm-modal-list">
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>📍 Location (GPS)</strong>
+                    <small>Shares exact coordinates with ERSS 112 &amp; family.</small>
+                  </div>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="location">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="location">Allow</button>
+                  </div>
+                </div>
+
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>🎙 Microphone</strong>
+                    <small>Listens for voice distress ("Help me" / "Bachao").</small>
+                  </div>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="microphone">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="microphone">Allow</button>
+                  </div>
+                </div>
+
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>📷 Camera</strong>
+                    <small>Captures emergency visual evidence during alerts.</small>
+                  </div>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="camera">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="camera">Allow</button>
+                  </div>
+                </div>
+
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>💬 Messages (SMS / WhatsApp)</strong>
+                    <small>Allows instant emergency message sending &amp; Share sheet.</small>
+                  </div>
+                  <div class="perm-row-actions">
+                    <span class="perm-badge" data-perm-status="messages">Checking</span>
+                    <button type="button" class="mini-btn" data-req-perm="messages">Allow</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="perm-helper-note" id="permHelperNote">
+                Your browser will ask to allow each permission. If blocked, enable it in site settings.
+              </p>
+
+              <div class="dialpad-footer">
+                <button type="button" class="btn-ghost-sm" id="btnPermDone">Done</button>
+                <button type="button" class="btn-primary-sm" id="btnAllowAllPermsModal">
+                  Allow All Permissions
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Install Mobile App Instructions Modal (fallback when native prompt is unavailable) -->
+          <div class="dialpad-modal hidden" id="installGuideModal" role="dialog" aria-label="Install Mobile App">
+            <div class="drawer-backdrop" id="installGuideBackdrop"></div>
+            <div class="dialpad-sheet">
+              <div class="dialpad-head">
+                <div>
+                  <strong>Install Life Shield App</strong>
+                  <small id="installGuideSubtitle">Add to Home Screen on Android or iPhone</small>
+                </div>
+                <button type="button" class="icon-btn" id="btnCloseInstallGuide" aria-label="Close Install Guide">✕</button>
+              </div>
+              <div class="perm-modal-list">
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>Android (Chrome / Edge)</strong>
+                    <small>Tap browser menu (⋮) → "Install app" or "Add to Home screen".</small>
+                  </div>
+                </div>
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>iPhone / iPad (Safari)</strong>
+                    <small>Tap the Share button (↑) at the bottom → "Add to Home Screen".</small>
+                  </div>
+                </div>
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>🤖 Android Studio APK Project</strong>
+                    <small>Open <code>android-app/</code> in Android Studio (<code>com.lifeshield.india</code> v2.0.0) to build a standalone APK.</small>
+                  </div>
+                </div>
+                <div class="perm-modal-item">
+                  <div class="perm-item-info">
+                    <strong>LAN / Local Network Note</strong>
+                    <small id="installOriginHint">Instant 1-tap Chrome install requires HTTPS or localhost; offline cache &amp; Add to Home Screen work now.</small>
+                  </div>
+                </div>
+              </div>
+              <div class="dialpad-footer">
+                <button type="button" class="btn-primary-sm" id="btnInstallGuideOk">Got It</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav" aria-label="Main Navigation">
+          <button type="button" class="nav-tab active" data-screen="home">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            <span data-i18n="navHome">Home</span>
+          </button>
+          <button type="button" class="nav-tab" data-screen="alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span data-i18n="navAlerts">Alerts</span>
+          </button>
+          <button type="button" class="nav-tab" data-screen="activity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="navActivity">Activity</span>
+          </button>
+          <button type="button" class="nav-tab" data-screen="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span data-i18n="navProfile">Profile</span>
+          </button>
+        </nav>
+  </main>
+
+  <!-- 3D Animated Realistic Panda Onboarding Pointer -->
+  <div class="guide-companion hidden" id="guideCompanion" aria-live="polite">
+    <div class="guide-bubble">
+      <div class="guide-bubble-top">
+        <span id="guideMessageText">Tap Profile to check your details!</span>
+      </div>
+      <div class="guide-action-bar" aria-label="Panda actions">
+        <button type="button" class="panda-act-btn active" data-panda-action="jump">Jump</button>
+        <button type="button" class="panda-act-btn" data-panda-action="eat">Eat 🎍</button>
+        <button type="button" class="panda-act-btn" data-panda-action="dance">Dance 🎵</button>
+      </div>
+    </div>
+    <div class="panda-3d-wrap action-jump" id="panda3dWrap" title="Tap Panda to switch action">
+      <div class="panda-3d-shadow" aria-hidden="true"></div>
+      <div class="panda-orb">
+        <img src="assets/panda-buddy.jpg" alt="Cute Panda Guide" class="panda-photo" />
+        <div class="panda-gloss"></div>
+      </div>
+      <!-- Sugarcane Stalk Prop (visible when eating) -->
+      <svg viewBox="0 0 64 64" class="panda-cane-prop" aria-hidden="true">
+        <g transform="rotate(-24 32 32)">
+          <rect x="27" y="8" width="10" height="48" rx="4" fill="#84cc16" stroke="#365314" stroke-width="1.5" />
+          <line x1="27" y1="20" x2="37" y2="20" stroke="#4d7c0f" stroke-width="2" />
+          <line x1="27" y1="34" x2="37" y2="34" stroke="#4d7c0f" stroke-width="2" />
+          <line x1="27" y1="46" x2="37" y2="46" stroke="#4d7c0f" stroke-width="2" />
+          <path d="M37 16 Q50 10 46 22 Q40 24 37 18 Z" fill="#22c55e" />
+          <path d="M27 28 Q14 22 18 34 Q24 36 27 30 Z" fill="#16a34a" />
+        </g>
+      </svg>
+      <!-- Dance / Munch Sparkles -->
+      <div class="panda-sparkles" aria-hidden="true">
+        <span class="sp s1">🎵</span>
+        <span class="sp s2">✨</span>
+        <span class="sp s3">🎍</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

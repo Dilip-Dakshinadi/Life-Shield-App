@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Life Shield" />
+  <title>Life Shield — Login &amp; Registration (India)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 28px 26px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .auth-brand .brand-logo {
+      width: 52px;
+      height: 56px;
+    }
+
+    .auth-brand h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .auth-brand h1 span {
+      color: #059669;
+    }
+
+    .auth-brand p {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .auth-tab {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .field-group input:focus {
+      border-color: #059669;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .auth-feedback {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .auth-feedback.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .auth-feedback.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+    }
+
+    .auth-submit-btn {
+      margin-top: 4px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.22);
+    }
+
+    .auth-submit-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .switch-hint-btn {
+      align-self: flex-start;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #fca5a5;
+      background: #ffffff;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .auth-footer-links a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .auth-footer-links a.danger-link {
+      color: #dc2626;
+    }
+
+    .demo-note {
+      font-size: 0.74rem;
+      color: #475569;
+      background: #f8fafc;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card" aria-label="Life Shield Account Login and Registration">
+      <div class="auth-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 80 86" class="shield-svg" fill="none">
+            <defs>
+              <linearGradient id="shieldGradAuth" x1="10" y1="6" x2="70" y2="78" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#10d9a0" />
+                <stop offset="100%" stop-color="#0284c7" />
+              </linearGradient>
+              <linearGradient id="shieldInnerAuth" x1="16" y1="12" x2="64" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0d253f" />
+                <stop offset="100%" stop-color="#081729" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M40 4L72 16V42C72 60.5 58.2 75.5 40 82C21.8 75.5 8 60.5 8 42V16L40 4Z"
+              fill="url(#shieldInnerAuth)"
+              stroke="url(#shieldGradAuth)"
+              stroke-width="4"
+            />
+            <path d="M34 24H46V35H57V47H46V58H34V47H23V35H34V24Z" fill="#f8fafc" />
+            <path
+              d="M47 46H54L57 39L61 52L64 44H75"
+              stroke="#ef4444"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <div>
+          <h1>Life <span>Shield</span></h1>
+          <p>Mobile App v2.0 · India Region (IST)</p>
+        </div>
+        <span class="region-badge" title="India Region (IST)">
+          <svg width="14" height="10" viewBox="0 0 18 12" aria-hidden="true" style="border-radius:2px;vertical-align:-1px;margin-right:4px">
+            <rect width="18" height="4" y="0" fill="#FF9933"/>
+            <rect width="18" height="4" y="4" fill="#FFFFFF"/>
+            <rect width="18" height="4" y="8" fill="#138808"/>
+            <circle cx="9" cy="6" r="1.4" fill="#000080"/>
+          </svg>IN
+        </span>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabRegister" role="tab" aria-selected="true">
+          Create Account
+        </button>
+        <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false">
+          Sign In
+        </button>
+      </div>
+
+      <div id="authFeedbackBanner" class="auth-feedback hidden" role="alert">
+        <span id="authFeedbackText"></span>
+        <button type="button" id="btnSwitchToLogin" class="switch-hint-btn hidden">
+          Sign In with this Gmail
+        </button>
+      </div>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <form id="registerForm" class="auth-form">
+        <div class="auth-row-2">
+          <div class="field-group">
+            <label for="regFirstName">First Name</label>
+            <input type="text" id="regFirstName" placeholder="e.g. Arjun" required />
+          </div>
+          <div class="field-group">
+            <label for="regLastName">Last Name</label>
+            <input type="text" id="regLastName" placeholder="e.g. Kumar" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="regPhone">Phone Number (+91)</label>
+          <input type="tel" id="regPhone" placeholder="+91 98480 12345" required />
+        </div>
+
+        <div class="field-group">
+          <label for="regGmail">Gmail Address (Unique)</label>
+          <input type="email" id="regGmail" placeholder="yourname@gmail.com" required />
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Register &amp; Enter Life Shield</button>
+      </form>
+
+      <!-- SIGN IN FORM -->
+      <form id="loginForm" class="auth-form hidden">
+        <div class="field-group">
+          <label for="loginGmail">Registered Gmail Address</label>
+          <input type="email" id="loginGmail" placeholder="yourname@gmail.com" required />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPhone">Registered Phone Number</label>
+          <input type="tel" id="loginPhone" placeholder="+91 98480 12345" required />
+        </div>
+
+        <div class="demo-note">
+          Default account: <strong>arjun.kumar@gmail.com</strong> · <strong>+91 98480 12345</strong>
+        </div>
+
+        <button type="submit" class="auth-submit-btn">Sign In to Life Shield</button>
+      </form>
+
+      <div class="auth-footer-links">
+        <a href="index.html">← Back to Life Shield App</a>
+        <a href="tel:112" class="danger-link">📞 Emergency Call 112</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
