@@ -477,6 +477,7 @@
 
   // Screen Navigation
   function showScreen(screenName) {
+    document.querySelector(".app-shell")?.classList.toggle("auth-mode", screenName === "auth");
     document.querySelectorAll(".app-screen").forEach((s) => {
       s.classList.toggle("active", s.id === `screen-${screenName}`);
     });
@@ -1567,6 +1568,15 @@
     document.querySelectorAll("[data-nav='home']").forEach((btn) => {
       btn.addEventListener("click", () => showScreen("home"));
     });
+    document.querySelectorAll(".js-open-auth").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("appDrawer")?.classList.add("hidden");
+        showScreen("auth");
+      });
+    });
+    document.querySelectorAll("[data-open-home]").forEach((btn) => {
+      btn.addEventListener("click", () => showScreen("home"));
+    });
 
     document.getElementById("cardMyLocation")?.addEventListener("click", () => {
       state.liveTracking = true;
@@ -1699,7 +1709,8 @@
       localStorage.removeItem("ls_user");
       localStorage.removeItem("ls_contacts");
       localStorage.removeItem("ls_activities");
-      window.location.href = "login.html?mode=login";
+      showScreen("auth");
+      document.getElementById("tabLogin")?.click();
     });
 
     const syncToggle = (elId, field) => {
@@ -2719,7 +2730,7 @@
 
     const params = new URLSearchParams(window.location.search);
     const reqScreen = params.get("screen");
-    if (reqScreen && ["home", "tracking", "alerts", "activity", "profile"].includes(reqScreen)) {
+    if (reqScreen && ["home", "tracking", "alerts", "activity", "profile", "auth"].includes(reqScreen)) {
       showScreen(reqScreen);
     }
     if (params.get("action") === "sos") {
@@ -2727,9 +2738,11 @@
     }
 
     const shouldStartGuide =
-      params.get("guide") === "1" ||
-      localStorage.getItem("ls_start_guide") === "1" ||
-      !localStorage.getItem("ls_onboarding_done");
+      reqScreen !== "auth" && (
+        params.get("guide") === "1" ||
+        localStorage.getItem("ls_start_guide") === "1" ||
+        !localStorage.getItem("ls_onboarding_done")
+      );
     if (shouldStartGuide) {
       setTimeout(() => GuideController.start(), 320);
     }

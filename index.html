@@ -552,10 +552,10 @@
                   </select>
                 </div>
                 <div class="form-actions" style="margin-top:4px">
-                  <a href="login.html" class="btn-primary-sm"
-                    style="text-align:center;text-decoration:none;font-size:0.78rem">
+                  <button type="button" class="btn-primary-sm js-open-auth"
+                    style="text-align:center;font-size:0.78rem">
                     Switch / Register
-                  </a>
+                  </button>
                   <button type="button" id="btnLogoutAccount" class="btn-ghost-sm" style="font-size:0.78rem">
                     Sign Out
                   </button>
@@ -631,6 +631,77 @@
             </div>
           </section>
 
+          <!-- ACCOUNT SCREEN -->
+          <section class="app-screen" id="screen-auth" aria-label="Account Login and Registration">
+            <div class="auth-card">
+              <div class="auth-brand">
+                <div>
+                  <h1>Life <span>Shield</span></h1>
+                  <p>Mobile App v2.0 · India Region (IST)</p>
+                </div>
+                <span class="region-badge" title="India Region (IST)">IN</span>
+              </div>
+
+              <div class="auth-tabs" role="tablist" aria-label="Account options">
+                <button type="button" class="auth-tab active" id="tabRegister" role="tab" aria-selected="true">
+                  Create Account
+                </button>
+                <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false">
+                  Sign In
+                </button>
+              </div>
+
+              <div id="authFeedbackBanner" class="auth-feedback hidden" role="alert">
+                <span id="authFeedbackText"></span>
+                <button type="button" id="btnSwitchToLogin" class="switch-hint-btn hidden">
+                  Sign In with this Gmail
+                </button>
+              </div>
+
+              <form id="registerForm" class="auth-form">
+                <div class="auth-row-2">
+                  <div class="field-group">
+                    <label for="regFirstName">First Name</label>
+                    <input type="text" id="regFirstName" placeholder="e.g. Arjun" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="regLastName">Last Name</label>
+                    <input type="text" id="regLastName" placeholder="e.g. Kumar" required />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="regPhone">Phone Number (+91)</label>
+                  <input type="tel" id="regPhone" placeholder="+91 98480 12345" required />
+                </div>
+                <div class="field-group">
+                  <label for="regGmail">Gmail Address (Unique)</label>
+                  <input type="email" id="regGmail" placeholder="yourname@gmail.com" required />
+                </div>
+                <button type="submit" class="auth-submit-btn">Register &amp; Enter Life Shield</button>
+              </form>
+
+              <form id="loginForm" class="auth-form hidden">
+                <div class="field-group">
+                  <label for="loginGmail">Registered Gmail Address</label>
+                  <input type="email" id="loginGmail" placeholder="yourname@gmail.com" required />
+                </div>
+                <div class="field-group">
+                  <label for="loginPhone">Registered Phone Number</label>
+                  <input type="tel" id="loginPhone" placeholder="+91 98480 12345" required />
+                </div>
+                <div class="demo-note">
+                  Default account: <strong>arjun.kumar@gmail.com</strong> · <strong>+91 98480 12345</strong>
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign In to Life Shield</button>
+              </form>
+
+              <div class="auth-footer-links">
+                <button type="button" class="auth-back-btn" data-open-home>← Back to Life Shield App</button>
+                <a href="tel:112" class="danger-link">Emergency Call 112</a>
+              </div>
+            </div>
+          </section>
+
           <!-- Slide-out Drawer Menu -->
           <div class="app-drawer hidden" id="appDrawer">
             <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -649,7 +720,7 @@
               <button type="button" class="drawer-link" id="drawerInstallApp">📲 Install Mobile App (PWA)</button>
               <button type="button" class="drawer-link" id="drawerOpenPermissions">🛡 Phone Permissions (GPS, Mic, Cam, Msg)</button>
               <button type="button" class="drawer-link" id="drawerStartGuide">🐼 Start Setup Guide</button>
-              <a href="login.html" class="drawer-link">🔐 Login / Create Account</a>
+              <button type="button" class="drawer-link js-open-auth">🔐 Login / Create Account</button>
               <a href="tel:112" class="drawer-link danger">📞 Call 112 (India ERSS)</a>
             </nav>
           </div>
@@ -884,6 +955,7 @@
 
   <script src="translations.js"></script>
   <script src="app.js"></script>
+  <script src="login.js"></script>
 </body>
 
 </html>

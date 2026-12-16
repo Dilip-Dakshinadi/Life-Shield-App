@@ -317,10 +317,12 @@ class LifeShieldBackendTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn(b"Life <span>Shield</span>", body)
         self.assertIn(b'rel="manifest" href="manifest.json"', body)
+        self.assertIn(b'id="screen-auth"', body)
+        self.assertIn(b'id="registerForm"', body)
 
         status, _, login_body = self._dispatch_http("GET", "/login.html")
         self.assertEqual(status, 200)
-        self.assertIn(b"Create Account", login_body)
+        self.assertIn(b"index.html?screen=auth", login_body)
 
         status, man_headers, man_body = self._dispatch_http("GET", "/manifest.json")
         self.assertEqual(status, 200)
@@ -331,7 +333,7 @@ class LifeShieldBackendTests(unittest.TestCase):
         status, sw_headers, sw_body = self._dispatch_http("GET", "/sw.js")
         self.assertEqual(status, 200)
         self.assertEqual(sw_headers.get("service-worker-allowed"), "/")
-        self.assertIn(b"lifeshield-pwa-v2", sw_body)
+        self.assertIn(b"lifeshield-pwa-v3", sw_body)
 
         status, icon_headers, icon_body = self._dispatch_http("GET", "/assets/icon-192.png")
         self.assertEqual(status, 200)
