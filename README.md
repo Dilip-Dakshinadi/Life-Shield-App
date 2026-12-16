@@ -16,7 +16,6 @@ A full-stack **HTML / CSS / JavaScript + Python (SQLite)** emergency response we
    python server.py
    ```
 3. Open in your browser:
-   - App: `http://localhost:8091/index.html`
    - Login / Registration: `http://localhost:8091/login.html`
 
 ## Run Tests
