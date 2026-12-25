@@ -2,9 +2,9 @@
 
 A full-stack **HTML / CSS / JavaScript + Python (SQLite)** emergency response web application tailored for the **India region (`IST`, `ERSS 112`, `+91`)**.
 
-## Live Page
+## Live Deployment
 
-[Open Life Shield](https://dilip-dakshinadi.github.io/Life-Shield-App/)
+**[Open the Life Shield app](https://dilip-dakshinadi.github.io/Life-Shield-App/)**
 
 ## Included Files
 - `index.html`, `styles.css`, `translations.js`, `app.js` — Mobile-first white-theme frontend with SOS countdown, AI Accident Simulation, Live Location Tracking, 3D Panda setup guide, India National Helplines dialpad, +91 10-digit contacts, Phone Permissions manager (GPS, Mic, Camera), and Online (`WhatsApp + SMS`) / Offline (`SMS Only`) dispatch.
