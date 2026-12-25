@@ -1,5 +1,5 @@
 /* Life Shield India — Offline-First Mobile App Service Worker */
-const CACHE_NAME = "lifeshield-pwa-v2";
+const CACHE_NAME = "lifeshield-pwa-v3";
 const APP_SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -13,7 +13,6 @@ const APP_SHELL_ASSETS = [
   "/assets/icon-192.png",
   "/assets/icon-512.png",
   "/assets/icon-maskable.png",
-  "/assets/panda-buddy.jpg",
 ];
 
 self.addEventListener("install", (event) => {
