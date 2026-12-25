@@ -332,6 +332,23 @@ class LifeShieldDB:
                     updated_at TEXT NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS accidents (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL DEFAULT 1,
+                    alert_id INTEGER,
+                    severity TEXT NOT NULL DEFAULT 'unknown',
+                    injuries TEXT NOT NULL DEFAULT 'unknown',
+                    vehicle_count INTEGER NOT NULL DEFAULT 1,
+                    description TEXT NOT NULL DEFAULT '',
+                    lat REAL NOT NULL,
+                    lng REAL NOT NULL,
+                    city_label TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'reported',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (alert_id) REFERENCES alerts(id) ON DELETE SET NULL
+                );
+
                 CREATE TABLE IF NOT EXISTS activities (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     user_id INTEGER NOT NULL DEFAULT 1,
@@ -776,6 +793,89 @@ class LifeShieldDB:
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT * FROM alerts WHERE user_id = ? ORDER BY id DESC LIMIT ?",
+                (user_id, limit),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def report_accident(
+        self,
+        lat: float,
+        lng: float,
+        city_label: str,
+        severity: str = "unknown",
+        injuries: str = "unknown",
+        vehicle_count: int = 1,
+        description: str = "",
+        accuracy_m: float | None = None,
+        user_id: int = 1,
+    ) -> dict[str, Any]:
+        now_iso = now_ist_iso()
+        resolved_label = city_label.strip() or resolve_india_locality(lat, lng)
+        severity = severity.strip().lower() or "unknown"
+        injuries = injuries.strip().lower() or "unknown"
+        vehicle_count = max(1, int(vehicle_count))
+        description = description.strip()
+
+        profile = self.get_profile(user_id=user_id)
+        headline = "Accident Reported"
+        subtext = f"{severity.capitalize()} accident reported"
+        if injuries != "unknown":
+            subtext += f" with {injuries} injury status"
+
+        alert = self.trigger_alert(
+            alert_type="accident",
+            headline=headline,
+            message=subtext,
+            lat=lat,
+            lng=lng,
+            city_label=resolved_label,
+            status="active",
+            accuracy_m=accuracy_m,
+            user_id=user_id,
+        )
+
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                INSERT INTO accidents (
+                    user_id, alert_id, severity, injuries, vehicle_count, description,
+                    lat, lng, city_label, status, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'reported', ?, ?)
+                """,
+                (
+                    user_id,
+                    alert["id"],
+                    severity,
+                    injuries,
+                    vehicle_count,
+                    description,
+                    lat,
+                    lng,
+                    resolved_label,
+                    now_iso,
+                    now_iso,
+                ),
+            )
+            row = conn.execute(
+                "SELECT * FROM accidents WHERE id = ?",
+                (cur.lastrowid,),
+            ).fetchone()
+
+        self.add_activity(
+            f"Accident reported ({severity}, {injuries} injuries) near {resolved_label}",
+            danger=True,
+            user_id=user_id,
+        )
+        return {
+            "accident": dict(row),
+            "alert": alert,
+            "profile": profile,
+        }
+
+    def list_accidents(self, limit: int = 25, user_id: int = 1) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM accidents WHERE user_id = ? ORDER BY id DESC LIMIT ?",
                 (user_id, limit),
             ).fetchall()
             return [dict(r) for r in rows]

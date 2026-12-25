@@ -735,6 +735,15 @@ body {
   box-shadow: 0 0 0 2px rgba(16, 217, 160, 0.28);
 }
 
+.app-shell .action-card.accident-card {
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+.card-icon.red {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
 .card-icon {
   width: 34px;
   height: 34px;

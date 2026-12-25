@@ -139,6 +139,36 @@ class LifeShieldBackendTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(deleted["deleted"])
 
+    def test_accident_report_persistence_and_alert_link(self) -> None:
+        status, result = self._request_json(
+            "POST",
+            "/api/accidents/report",
+            {
+                "severity": "severe",
+                "injuries": "minor",
+                "vehicle_count": 2,
+                "description": "Collision near the bypass",
+                "lat": 16.5062,
+                "lng": 80.6480,
+                "city_label": "Vijayawada, AP",
+                "accuracy_m": 8.5,
+            },
+        )
+        self.assertEqual(status, 201)
+        accident = result["accident"]
+        alert = result["alert"]
+        self.assertEqual(accident["severity"], "severe")
+        self.assertEqual(accident["injuries"], "minor")
+        self.assertEqual(accident["vehicle_count"], 2)
+        self.assertEqual(accident["description"], "Collision near the bypass")
+        self.assertEqual(accident["alert_id"], alert["id"])
+        self.assertEqual(alert["alert_type"], "accident")
+
+        status, listed = self._request_json("GET", "/api/accidents")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(listed["accidents"]), 1)
+        self.assertEqual(listed["accidents"][0]["id"], accident["id"])
+
     def test_location_and_profile_persistence(self) -> None:
         status, loc_res = self._request_json(
             "POST",
@@ -331,7 +361,7 @@ class LifeShieldBackendTests(unittest.TestCase):
         status, sw_headers, sw_body = self._dispatch_http("GET", "/sw.js")
         self.assertEqual(status, 200)
         self.assertEqual(sw_headers.get("service-worker-allowed"), "/")
-        self.assertIn(b"lifeshield-pwa-v2", sw_body)
+        self.assertIn(b"lifeshield-pwa-v5", sw_body)
 
         status, icon_headers, icon_body = self._dispatch_http("GET", "/assets/icon-192.png")
         self.assertEqual(status, 200)

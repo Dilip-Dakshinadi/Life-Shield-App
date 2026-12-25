@@ -195,6 +195,9 @@ def create_handler(db: LifeShieldDB, static_dir: Path = ROOT_DIR):
             elif path == "/api/location":
                 uid, _ = self._resolve_user_context()
                 self._send_json(HTTPStatus.OK, {"location": db.get_latest_location(user_id=uid)})
+            elif path == "/api/accidents":
+                uid, _ = self._resolve_user_context()
+                self._send_json(HTTPStatus.OK, {"accidents": db.list_accidents(user_id=uid)})
             elif path == "/api/auth/me":
                 user = db.get_session_user(self._extract_token())
                 payload: dict[str, Any] = {"authenticated": bool(user), "user": user}
@@ -329,6 +332,49 @@ def create_handler(db: LifeShieldDB, static_dir: Path = ROOT_DIR):
                     user_id=uid,
                 )
                 self._send_json(HTTPStatus.OK, {"location": loc})
+                return
+
+            if path == "/api/accidents/report":
+                try:
+                    lat = float(body.get("lat", 16.5062))
+                    lng = float(body.get("lng", 80.6480))
+                except (TypeError, ValueError):
+                    self._send_error(HTTPStatus.UNPROCESSABLE_ENTITY, "Invalid accident coordinates.")
+                    return
+                if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+                    self._send_error(HTTPStatus.UNPROCESSABLE_ENTITY, "Accident coordinates out of range.")
+                    return
+
+                severity = str(body.get("severity", "unknown")).strip().lower()
+                if severity not in ("minor", "moderate", "severe", "unknown"):
+                    severity = "unknown"
+                injuries = str(body.get("injuries", "unknown")).strip().lower()
+                if injuries not in ("none", "minor", "severe", "unknown"):
+                    injuries = "unknown"
+                try:
+                    vehicle_count = max(1, int(body.get("vehicle_count", 1)))
+                except (TypeError, ValueError):
+                    vehicle_count = 1
+                raw_acc = body.get("accuracy_m")
+                accuracy_m = None
+                if raw_acc is not None:
+                    try:
+                        accuracy_m = max(0.0, float(raw_acc))
+                    except (TypeError, ValueError):
+                        accuracy_m = None
+
+                result = db.report_accident(
+                    lat=lat,
+                    lng=lng,
+                    city_label=str(body.get("city_label", "")).strip(),
+                    severity=severity,
+                    injuries=injuries,
+                    vehicle_count=vehicle_count,
+                    description=str(body.get("description", "")).strip(),
+                    accuracy_m=accuracy_m,
+                    user_id=uid,
+                )
+                self._send_json(HTTPStatus.CREATED, result)
                 return
 
             if path == "/api/alerts/trigger":

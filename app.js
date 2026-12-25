@@ -920,8 +920,9 @@
 
   async function triggerEmergencyScreen(headline, subtext, alertType = "accident", options = {}) {
     const immediateDispatch = Boolean(options.immediateDispatch);
+    const accidentReport = options.accidentReport === true;
     const aiToggle = document.getElementById("toggleAiDetection");
-    if (alertType === "accident" && aiToggle && !aiToggle.checked) {
+    if (alertType === "accident" && !accidentReport && aiToggle && !aiToggle.checked) {
       showToast("Enable AI Accident Detection in Profile to run impact alerts.");
       return;
     }
@@ -1050,20 +1051,38 @@
 
     if (state.backendConnected) {
       try {
-        const res = await apiRequest("/api/alerts/trigger", {
-          method: "POST",
-          body: JSON.stringify({
-            alert_type: alertType,
-            headline,
-            message: subtext,
-            lat: state.coords.lat,
-            lng: state.coords.lng,
-            city_label: state.coords.label,
-            accuracy_m: state.coords.accuracyM,
-            status: "active"
-          })
-        });
-        state.activeAlertId = res.alert?.id || null;
+        let res;
+        if (accidentReport && alertType === "accident") {
+          res = await apiRequest("/api/accidents/report", {
+            method: "POST",
+            body: JSON.stringify({
+              severity: "unknown",
+              injuries: "unknown",
+              vehicle_count: 1,
+              description: subtext,
+              lat: state.coords.lat,
+              lng: state.coords.lng,
+              city_label: state.coords.label,
+              accuracy_m: state.coords.accuracyM
+            })
+          });
+          state.activeAlertId = res.alert?.id || null;
+        } else {
+          res = await apiRequest("/api/alerts/trigger", {
+            method: "POST",
+            body: JSON.stringify({
+              alert_type: alertType,
+              headline,
+              message: subtext,
+              lat: state.coords.lat,
+              lng: state.coords.lng,
+              city_label: state.coords.label,
+              accuracy_m: state.coords.accuracyM,
+              status: "active"
+            })
+          });
+          state.activeAlertId = res.alert?.id || null;
+        }
         if (!immediateDispatch) refreshActivitiesFromServer();
       } catch {
         // Proceed smoothly even if API call fails
@@ -1631,6 +1650,14 @@
     });
     document.getElementById("btnMobileTestAccident")?.addEventListener("click", () => {
       triggerEmergencyScreen("Possible Accident Detected", "Alert sent to your emergency contacts.", "accident");
+    });
+    document.getElementById("cardReportAccident")?.addEventListener("click", () => {
+      triggerEmergencyScreen(
+        "Accident Reported",
+        "Accident details recorded. Sharing live location and emergency alert.",
+        "accident",
+        { accidentReport: true }
+      );
     });
     document.getElementById("btnOpenTrackingSide")?.addEventListener("click", () => {
       state.liveTracking = true;
