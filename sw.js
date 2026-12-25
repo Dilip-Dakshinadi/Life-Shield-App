@@ -1,5 +1,5 @@
 /* Life Shield India — Offline-First Mobile App Service Worker */
-const CACHE_NAME = "lifeshield-pwa-v3";
+const CACHE_NAME = "lifeshield-pwa-v4";
 const APP_SHELL_ASSETS = [
   "/",
   "/index.html",
